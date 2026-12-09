@@ -1,7 +1,7 @@
 {
   "name": "cursor-tail-fx",
   "private": true,
-  "version": "1.0.0",
+  "version": "1.0.1",
   "license": "Apache-2.0",
   "author": "Theekshana Nuwan (nuwandev)",
   "description": "Cursora — GPU-accelerated cursor trail effects for Windows (Tauri + WebGL2)",

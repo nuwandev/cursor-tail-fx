@@ -25,6 +25,7 @@ export class PreviewManager {
   private readonly entries: Map<string, PreviewEntry> = new Map();
   private readonly containerCanvasMap: Map<string, HTMLCanvasElement> = new Map();
   private readonly observer: IntersectionObserver;
+  private readonly visibleIds = new Set<string>();
 
   /* Bound handlers kept so they can be unregistered in destroyAll(). */
   private readonly boundOnVisibilityChange = this.onVisibilityChange.bind(this);
@@ -39,8 +40,10 @@ export class PreviewManager {
           const tailId = target.dataset.tailId;
           if (!tailId) return;
           if (entry.isIntersecting) {
+            this.visibleIds.add(tailId);
             this.resumeForId(tailId);
           } else {
+            this.visibleIds.delete(tailId);
             this.pauseForId(tailId);
           }
         });
@@ -114,6 +117,7 @@ export class PreviewManager {
   }
 
   resumeForId(tailId: string) {
+    if (!this.visibleIds.has(tailId) || document.hidden || !document.hasFocus()) return;
     const canvas = this.containerCanvasMap.get(tailId);
     if (canvas && !this.entries.has(tailId)) {
       this.initPreview(tailId, canvas);
@@ -122,9 +126,7 @@ export class PreviewManager {
     const entry = this.entries.get(tailId);
     if (!entry) return;
 
-    if (entry.animFrame) {
-      cancelAnimationFrame(entry.animFrame);
-    }
+    if (entry.animFrame) return;
 
     const tick = (timestamp: number) => {
       const dpr = Math.min(window.devicePixelRatio, 1.5);
@@ -167,7 +169,7 @@ export class PreviewManager {
   }
 
   resumeAll() {
-    this.entries.forEach((_, tailId) => this.resumeForId(tailId));
+    this.visibleIds.forEach((tailId) => this.resumeForId(tailId));
   }
 
   startAll() {
@@ -188,6 +190,7 @@ export class PreviewManager {
       entry.engine.destroy();
     });
     this.entries.clear();
+    this.visibleIds.clear();
     this.containerCanvasMap.clear();
   }
 
