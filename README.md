@@ -4,9 +4,10 @@
 [![Release](https://img.shields.io/github/v/release/nuwandev/cursor-tail-fx?display_name=tag)](https://github.com/nuwandev/cursor-tail-fx/releases)
 [![Downloads](https://img.shields.io/github/downloads/nuwandev/cursor-tail-fx/total.svg)](https://github.com/nuwandev/cursor-tail-fx/releases)
 ![Platform](https://img.shields.io/badge/platform-Windows%2010%2F11-informational)
-![Visitors](https://visitor-badge.laobi.icu/badge?page_id=nuwandev.cursor-tail-fx)
 
-GPU‑accelerated cursor trail effects for Windows — built with **Tauri (Rust)** + **WebGL 2 (TypeScript)**.
+Give your Windows cursor a comet tail, a soft glow, or a burst of sparks. Choose from 14 effects, tune the color and movement, and save your favorite looks. Switch between them from the system tray.
+
+**[Download Cursora for Windows 10 and 11](https://github.com/nuwandev/cursor-tail-fx/releases/latest)** · [Build your own effect](CONTRIBUTING.md)
 
 Cursora runs as a click‑through overlay and renders particle trails using instanced drawing (up to 1,000 particles per frame) while keeping CPU usage low via adaptive cursor polling.
 
@@ -24,8 +25,8 @@ Cursora runs as a click‑through overlay and renders particle trails using inst
 
 ## Download & install (recommended)
 
-1. Go to **Releases** for this repository.
-2. Download the latest Windows installer / `.exe`.
+1. Open the [latest release](https://github.com/nuwandev/cursor-tail-fx/releases/latest).
+2. Download the x64 installer ending in `-setup.exe`, or choose the MSI package.
 3. Run it.
 
 On first launch, Cursora starts in the background and shows a **system tray** icon.
