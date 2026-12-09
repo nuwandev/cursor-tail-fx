@@ -44,7 +44,7 @@
           </div>
           <div class="brand-text">
             <h2>Cursora</h2>
-            <span class="version-pill">v1.0.0</span>
+            <span class="version-pill">v1.1.0</span>
           </div>
         </div>
 
@@ -148,6 +148,18 @@
               <h3>Trail Style</h3>
               <div class="card-grid" id="effect-cards"></div>
             </section>
+            <section class="settings-section">
+              <h2>Saved looks</h2>
+              <div class="look-controls">
+                <input id="look-name" aria-label="Look name" placeholder="Name this look" maxlength="48">
+                <button id="save-look" class="secondary-action-btn">Save current look</button>
+                <select id="looks" aria-label="Saved look"></select>
+                <button id="apply-look" class="secondary-action-btn">Apply</button>
+                <button id="rename-look" class="secondary-action-btn">Rename</button>
+                <button id="delete-look" class="secondary-action-btn">Delete</button>
+              </div>
+              <p id="look-status" role="status"></p>
+            </section>
 
             <section class="settings-section">
               <h3>Color Theme</h3>
@@ -238,7 +250,7 @@
               <div class="about-card">
                 <div class="version-row">
                   <span class="label">Cursora</span>
-                  <span class="value accent">v1.0.0</span>
+                  <span class="value accent">v1.1.0</span>
                 </div>
                 <div class="version-row">
                   <span class="label">Rendering API</span>

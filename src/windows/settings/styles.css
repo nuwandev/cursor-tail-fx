@@ -733,3 +733,5 @@ input[type="range"]::-webkit-slider-thumb:active {
   font-size: 13px;
   font-weight: 500;
 }
+.look-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.look-controls input, .look-controls select { padding: 8px; border-radius: 6px; font: inherit; }

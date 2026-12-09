@@ -181,10 +181,14 @@ export class PreviewManager {
   }
 
   destroyAll() {
-    this.observer.disconnect();
     document.removeEventListener("visibilitychange", this.boundOnVisibilityChange);
     window.removeEventListener("blur", this.boundOnBlur);
     window.removeEventListener("focus", this.boundOnFocus);
+    this.clearGallery();
+  }
+
+  clearGallery() {
+    this.observer.disconnect();
     this.entries.forEach((entry) => {
       if (entry.animFrame) cancelAnimationFrame(entry.animFrame);
       entry.engine.destroy();

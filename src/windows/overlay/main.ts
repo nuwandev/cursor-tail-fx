@@ -7,6 +7,8 @@ import {
 import { configManager } from "@/shared/config";
 import { Renderer } from "@/features/tails/Renderer";
 import { invoke } from "@tauri-apps/api/core";
+import { listen } from "@tauri-apps/api/event";
+import { applyLook } from "@/shared/config/looks";
 
 let renderer: Renderer | null = null;
 let tailEnabled = true;
@@ -144,10 +146,14 @@ async function init() {
     });
 
     /* Clean up Tauri event listeners when the window is unloaded to prevent accumulation. */
+    const unlistenLook = await listen("tray-next-look", () => {
+      if (applyLook()) emitConfigUpdate(configManager.getState());
+    });
     window.addEventListener("beforeunload", () => {
       unlistenConfig();
       unlistenCursor();
       unlistenTray();
+      unlistenLook();
     });
   } catch (err) {
     console.error("CRITICAL OVERLAY ERROR:", err);

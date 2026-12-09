@@ -5,6 +5,7 @@ import { ThemeRegistry } from "@/shared/config/themes";
 import { openUrl } from "@tauri-apps/plugin-opener";
 import { invoke } from "@tauri-apps/api/core";
 import { PreviewManager } from "./PreviewManager";
+import { library, saveLook, removeLook, applyLook } from "@/shared/config/looks";
 
 let activeTailId = configManager.getState().activeTailId;
 let currentTailConfig = configManager.getTailConfig(activeTailId);
@@ -25,6 +26,41 @@ function broadcastUpdate() {
   emitConfigUpdate(configManager.getState());
 }
 
+const lookList = document.querySelector<HTMLSelectElement>("#looks")!;
+const lookName = document.querySelector<HTMLInputElement>("#look-name")!;
+const lookStatus = document.querySelector<HTMLElement>("#look-status")!;
+function refreshLooks(id = library().selected) {
+  const {looks} = library();
+  lookList.replaceChildren(...looks.map(look => new Option(look.name, look.id)));
+  if (looks.some(look => look.id === id)) lookList.value = id!;
+  for (const action of ["apply", "rename", "delete"]) {
+    document.querySelector<HTMLButtonElement>("#" + action + "-look")!.disabled = !looks.length;
+  }
+}
+refreshLooks();
+window.addEventListener("storage", event => {
+  if (event.key === "cursora_saved_looks_v1") refreshLooks();
+});
+for (const action of ["save", "apply", "rename", "delete"] as const) {
+  document.getElementById(action + "-look")!.addEventListener("click", () => {
+    let id = lookList.value;
+    if (action === "save" || action === "rename") {
+      const saved = saveLook(lookName.value, action === "rename" ? id : undefined);
+      if (!saved) {
+        lookStatus.textContent = "Enter a unique name for this look.";
+        lookName.focus();
+        return;
+      }
+      id = saved;
+      lookName.value = "";
+    }
+    if (action === "apply" && applyLook(id)) broadcastUpdate();
+    if (action === "delete") removeLook(id);
+    refreshLooks(id);
+    lookStatus.textContent = {save:"Look saved.", apply:"Look applied.", rename:"Look renamed.", delete:"Look deleted."}[action];
+  });
+}
+
 tailToggleBtn?.addEventListener("click", () => {
   const current = configManager.getState();
   configManager.setTailEnabled(!current.tailEnabled);
@@ -37,7 +73,7 @@ function handleTailSwitch(tailId: string) {
   activeTailId = tailId;
   currentTailConfig = configManager.getTailConfig(tailId);
 
-  previewManager.destroyAll();
+  previewManager.clearGallery();
   renderEffectCards();
 
   void (async () => {
@@ -250,7 +286,7 @@ document.getElementById("reset-btn")?.addEventListener("click", () => {
   configManager.resetTailConfig(activeTailId);
   currentTailConfig = configManager.getTailConfig(activeTailId);
 
-  previewManager.destroyAll();
+  previewManager.clearGallery();
   renderEffectCards();
   void (async () => {
     await previewManager.init(document.getElementById("effect-cards")!);
@@ -367,7 +403,7 @@ document.addEventListener("DOMContentLoaded", () => {
     activeTailId = configManager.getState().activeTailId;
     currentTailConfig = configManager.getTailConfig(activeTailId);
 
-    previewManager.destroyAll();
+    previewManager.clearGallery();
     renderEffectCards();
     void (async () => {
       await previewManager.init(document.getElementById("effect-cards")!);

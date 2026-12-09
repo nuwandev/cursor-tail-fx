@@ -39,6 +39,12 @@ On first launch, Cursora starts in the background and shows a **system tray** ic
 
 ### Settings overview
 
+Save the current effect, theme, size, lifespan, and opacity under **Saved looks**.
+You can save multiple looks for the same effect. Select one and click **Apply**,
+or choose **Next Saved Look** in the tray to cycle through them in save order.
+Applying a look preserves the on/off switch. To rename a look, select it, type
+the new name, and click **Rename**.
+
 - **Effects:** enable/disable the tail effect and choose a style (Comet, Orb, Sparkle, …)
 - **Color Theme:** pick a preset theme color
 - **Engine Tuning:** adjust particle scale, trail lifespan, and opacity (changes apply instantly)

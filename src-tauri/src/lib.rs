@@ -299,7 +299,8 @@ pub fn run() {
                 MenuItem::with_id(app, "settings", "Open Settings", true, None::<&str>).unwrap();
             let quit_i =
                 MenuItem::with_id(app, "quit", "Quit Cursora", true, None::<&str>).unwrap();
-            let menu = Menu::with_items(app, &[&toggle_tail_i, &settings_i, &quit_i]).unwrap();
+            let next_look = MenuItem::with_id(app, "next_look", "Next Saved Look", true, None::<&str>)?;
+            let menu = Menu::with_items(app, &[&toggle_tail_i, &next_look, &settings_i, &quit_i]).unwrap();
 
             let _tray = TrayIconBuilder::new()
                 .icon(app.default_window_icon().unwrap().clone())
@@ -312,6 +313,10 @@ pub fn run() {
                         let _ = app.emit("tray-toggle-tail", ());
                     }
                     "quit" => app.exit(0),
+                    "next_look" => {
+                        use tauri::Emitter;
+                        let _ = app.emit("tray-next-look", ());
+                    }
                     "settings" => {
                         show_settings_window(app);
                     }
